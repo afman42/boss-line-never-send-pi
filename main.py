@@ -9,6 +9,8 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a single line (no newline characters)")
     if not text.endswith("."):
         raise ValueError("entry must end with a period")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry must be 1..200 characters, got {len(text)}")
 
